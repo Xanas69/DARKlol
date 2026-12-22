@@ -57,11 +57,9 @@ export PS1="${USER_COLOR}\u${NC}@\h:\w\$ "
 # ─── Alias globaux ─────────────────────────────────────────────
 
 #EDITOR 
-alias vbash='vi $PATH_BASHRC'
+alias vb='vi $PATH_BASHRC && . $PATH_BASHRC'
 alias nbash='nano $PATH_BASHRC'
 alias gbash='gedit $PATH_BASRC'
-alias sbash='source $PATH_BASHRC'
-alias vi='vim'
 
 #LIST
 alias l='ls --color'
@@ -104,18 +102,6 @@ case "$(whoami)" in
         alias music='cd ~/Music && ls'
         alias play='mpv *.mp3'
 	#fin des alias instsoft
-        ;;
-    ft32093)
-    # ─── Alias ft32093 ──────────────────────────────────────
-        alias music='cd ~/Music && ls'
-        alias play='mpv *.mp3'
-	#fin des alias ft32093 
-        ;;
-    ft32093a1)
-    # ─── Alias ft32093a1 ────────────────────────────────────
-        alias thermo='cd ~/thermo_data'
-        alias graph='python3 plot.py'
-	#fin des alias ft32093a1
         ;;
     Xanas) 
     # ─── Alias Xanas ────────────────────────────────────────
@@ -207,7 +193,8 @@ case "$(whoami)" in
   	echo -e "\n ${BLUE}aliasglobaux, aliasperso & aliasconfig \n Termux/.bashrc_all_env\n${NC}"
   	echo " Stop sshd => quit"
   	alias quit='echo -e "\tservice sshd \e[1;31mStop\e[0m";pkill sshd;sleep 1; exit'
-	;; 
+	;;
+
     *)
 	alias hello='echo "Bienvenue, $(whoami) !"'
 	alias aliasperso="echo -e '\nUtilisateur : $(whoami)\nOS : $OS_PRETTY\n'; awk '/^ *# ─── Alias globaux /,/#fin des alias globaux$/' $PATH_BASHRC; echo -e '\n'"
