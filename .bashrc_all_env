@@ -77,6 +77,15 @@ alias ln='ln -i'
 alias mv='mv -i'
 alias rm='rm -i'
 
+
+#GIT
+alias gg='git'
+#
+#git config --global user.email "Vous@exemple.com"
+#git config --global user.name "riddie"
+#git config --global credential.helper store
+
+
 #fin des alias globaux
 
 alias aliasperso="echo -e '\nUsers : ${GREEN}$(whoami)${NC}\nHome size: $(du -hs $HOME | cut -f1)\nOS : $OS_PRETTY\n'; awk '/^ *# ─── Alias $(whoami)/,/#fin des alias $(whoami)$/' $PATH_BASHRC; echo "
