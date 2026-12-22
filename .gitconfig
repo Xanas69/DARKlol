@@ -1,0 +1,12 @@
+[user]
+	email = Vous@exemple.com
+	name = riddie
+[credential]
+	helper = store
+[alias]
+	st = status
+	ci = commit
+	br = branch
+	co = checkou
+	lg = log --graph --oneline
+        gg = "!f() { git add . && git commit -m \"$1\" && git push; }; f"
