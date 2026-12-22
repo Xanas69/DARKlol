@@ -1,0 +1,215 @@
+#.bashrc_all_env 
+#
+# xcp
+# ======================================================
+#  ██▓▒░ CYBERPUNK .BASHRC ░▒▓██
+# ------------------------------------
+# ╔════════════════════════════════════════════════════╗
+# ║   Script  : .bashrc                	               ║
+# ║   But     : Un super .bashrc 		                   ║
+# ║   Auteur  : X                                      ║
+# ║   Date    : 2025.09.12                             ║
+# ╚════════════════════════════════════════════════════╝
+#
+#MAJ:		2025.11.12 X
+#		2025.12.09 X
+#		
+
+
+# ─── Chemin du .bashrc ──────────────────────────────────────────
+export PATH_BASHRC="$(realpath "${BASH_SOURCE[0]}")"
+
+# ─── Chemin du PATH ──────────────────────────────────────────
+PATH=$PATH:.
+
+# ─── Couleurs ANSI ─────────────────────────────────────────────
+NC='\e[0m'
+RED='\e[0;31m'
+BLUE='\e[0;34m'
+GREEN='\e[0;32m'
+
+# ─── Couleur du login ──────────────────────────────────────────
+case "$(whoami)" in
+    root) USER_COLOR=$RED ;;
+    sherpa|instsoft|instosoft-*) USER_COLOR=$GREEN ;;
+    *) USER_COLOR=$BLUE ;;
+esac
+
+# ─── Détection de l'OS ─────────────────────────────────────────
+
+if which termux-info >/dev/null ; then
+ 	OS_NAME="termux"
+  	# Récupérer la version depuis termux-info
+ 	OS_PRETTY="$OS_NAME $(termux-info |awk '/termux-tools/ {getline; print}')" 
+ 
+elif [[ -f /etc/os-release ]]; then
+	    . /etc/os-release
+	OS_NAME=$ID        # ex: debian, ubuntu, opensuse
+	OS_PRETTY=$PRETTY_NAME
+else
+	OS_NAME="inconnu"
+	OS_PRETTY="Système inconnu"
+fi
+
+# ─── Prompt personnalisé ───────────────────────────────────────
+export PS1="${USER_COLOR}\u${NC}@\h:\w\$ "
+
+# ─── Alias globaux ─────────────────────────────────────────────
+
+#EDITOR 
+alias vbash='vi $PATH_BASHRC'
+alias nbash='nano $PATH_BASHRC'
+alias gbash='gedit $PATH_BASRC'
+alias sbash='source $PATH_BASHRC'
+alias vi='vim'
+
+#LIST
+alias l='ls --color'
+alias ll='ls -l --color'
+alias la='ls -a --color'
+alias lla='ls -la --color'
+#alias l='ls -CF --color'
+#alias ll='ls -alF --color'
+#alias la='ls -lA --color'
+#alias ld='ls -ld --color'
+
+#SAFETY
+alias cp='cp -i'
+alias ln='ln -i'
+alias mv='mv -i'
+alias rm='rm -i'
+
+#fin des alias globaux
+
+alias aliasperso="echo -e '\nUsers : ${GREEN}$(whoami)${NC}\nHome size: $(du -hs $HOME | cut -f1)\nOS : $OS_PRETTY\n'; awk '/^ *# ─── Alias $(whoami)/,/#fin des alias $(whoami)$/' $PATH_BASHRC; echo "
+alias aliasglobaux="echo -e '\nUsers : ${GREEN}$(whoami)${NC}\nHome size: $(du -hs $HOME | cut -f1)\nOS : $OS_PRETTY\n'; awk '/^ *# ─── Alias globaux /,/#fin des alias globaux$/' $PATH_BASHRC"
+
+# ─── Alias personnalisés par utilisateur ───────────────────────
+case "$(whoami)" in
+    root)
+    # ─── Alias root ─────────────────────────────────────────
+        alias update='apt update && apt upgrade -y'
+        alias reboot='systemctl reboot'
+        alias halt='systemctl poweroff'
+	#fin des alias root
+	;;
+    sherpa)
+    # ─── Alias sherpa ───────────────────────────────────────
+        alias dev='cd ~/dev'
+        alias notes='nano ~/notes.txt'
+	#fin des alias sherpa
+        ;;
+    instsoft)
+    # ─── Alias instsoft ─────────────────────────────────────
+        alias music='cd ~/Music && ls'
+        alias play='mpv *.mp3'
+	#fin des alias instsoft
+        ;;
+    ft32093)
+    # ─── Alias ft32093 ──────────────────────────────────────
+        alias music='cd ~/Music && ls'
+        alias play='mpv *.mp3'
+	#fin des alias ft32093 
+        ;;
+    ft32093a1)
+    # ─── Alias ft32093a1 ────────────────────────────────────
+        alias thermo='cd ~/thermo_data'
+        alias graph='python3 plot.py'
+	#fin des alias ft32093a1
+        ;;
+    Xanas) 
+    # ─── Alias Xanas ────────────────────────────────────────
+        alias thermo='cd ~/thermo_data' 
+        alias dddgraph='python3 plot.py'  
+	#fin des alias Xanas
+        ;;
+    u0_a*) # TermUX
+	# ======================================================
+	# ##### prompt #####
+	# # ======================================================
+	# # default termux PS1='\[\e[0;32m\]\w\[\e[0m\] \[\e[0;97m\]$\[\e[0m\]'
+        export PS1='
+\[\033[0;31m\]┌─[\[\033[1;32m\]X\[\033[1;33m\]@\[\033[1;36m\]termux\[\033[0;31m\]]─[\[\033[0;34m\]\w\[\033[0;31m\]]
+\[\033[0;31m\]└──╼ \[\e[1;31m\]>\[\e[1;34m\]>\[\e[1;90m\]>\[\033[0m\]'
+	# ======================================================
+	# ##### env #####
+	# # ======================================================
+
+	alias aliasperso="echo -e '\nUsers : ${GREEN}$(id -nu)${NC}\nHome size: $(du -hs $HOME | cut -f1)\nOS : $OS_PRETTY\n'; awk '/^	# ─── Alias termuX /,/^	#fin des alias termuX$/' $PATH_BASHRC; echo"
+	alias aliasconfig="echo -e '\nUsers : ${GREEN}$(id -nu)${NC}\nHome size : $(du -hs $HOME | cut -f1) \nVariable \$PATH_BASHRC : ${BLUE}$(echo $PATH_BASHRC)${NC}\n'; awk '/^	# ─── Alias ConfigTermux /,/^	#End alias ConfigTermux$/' $PATH_BASHRC; echo "
+  	
+	# ─── Alias termuX  ────────────────────────────────────────
+  
+	alias updg='pkg update -y && pkg upgrade -y'
+	alias tmux.sh='bash ~/.bin/tmux.sh'
+	alias lss='echo Liste du repertoire ~/.bin/ && ls -l ~/.bin/'
+	alias cds='cd ~/.bin && echo Bienvenue dans le repertoire: $(pwd) && ls -l'
+	alias info_machine="bash /data/data/com.termux/files/home/storage/downloads/Linux/Termux/.bin/info_machine.sh"
+ 
+	#VNC
+	alias start_vnc="vncserver :1"
+	alias stop_vnc="vncserver -kill :1"
+	#WEB
+	alias start_web="python3 -m http.server 8080 &"
+	alias stop_web="pkill python3"
+	#SSHD
+	alias ip='ifconfig'
+	alias ifconfig='ifconfig 2>/dev/null | grep -E '\''inet 192.|inet 10.'\''| awk '\''{print $2}'\'''
+	alias start_sshd='sshd; ifconfig | awk '\''{print "\n sshd lancer: " $1 " port 8022"}'\'''
+	alias stop_sshd='pkill sshd && echo \"sshd stop\"'
+
+	#fin des alias termuX
+	
+	# ======================================================
+	
+	# ─── Alias ConfigTermux 
+	
+	# ─── Chemin du PATH ──────────────────────────────────────────
+	#default PATH=/data/data/com.termux/files/usr/bin:/product/bin:/apex/com.android.runtime/bin:/apex/com.android.art/bin:/system_ext/bin:/system/bin:/system/xbin:/odm/bin:/vendor/bin:/vendor/xbin
+	PATH=$PATH:.:~/.bin
+	 	 
+	#getent passwd | awk -F: '{print $1 }' | egrep "^[a,b,m,s,x,f,ft].[0-9][0-9][0-9][0-9][0-9]$"     
+	
+	# ─── Chemin des OS  ──────────────────────────────────────────
+	# Opensuse
+	alias opensuse='proot-distro login opensuse --hostname srv-opensuse'
+	alias suse='proot-distro login opensuse --user Xanas --hostname srv-opensuse'
+	OPENSUSE='/data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs/opensuse/'
+	alias lso='echo Liste du repertoire ${OPENSUSE} && ls -l ${OPENSUSE}'
+	alias cdo='cd ${OPENSUSE} && echo Bienvenu dans $(pwd) && ls -l'
+  	
+	# Debian
+  	alias debian='proot-distro login debian --hostname srv-debian'
+  	alias deb='proot-distro login debian --user Xanas --hostname srv-debian'
+  	DEBIAN=/data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs/debian/
+  	alias lsd='echo Liste du repertoire $DEBIAN && ls -l $DEBIAN'
+  	alias cdd='cd $DEBIAN && echo Bienvenu dans $(pwd) && ls -l'
+
+  	# RockyLinux
+  	alias rocky='proot-distro login rockylinux --hostname srv-rocky '
+  	alias roc='proot-distro login rockylinux --user Xanas --hostname srv-rocky'
+  	ROCKY=/data/data/com.termux/files/usr/var/lib/proot-distro/installed-rootfs/rockylinux/
+  	alias lsr='echo Liste du repertoire $ROCKY && ls -l $ROCKY'
+  	alias cdr='cd $ROCKY && echo Bienvenu dans $(pwd) && ls -l'
+
+  	# Kali
+  	alias kali='nh'
+
+	#End alias ConfigTermux
+
+  	# ======================================================
+  	#
+  	# Startup display
+  	#
+  	# ======================================================
+	echo -e "$(sshd; ifconfig | awk '{print "\n sshd lancer: " $1 " port 8022"}')"
+	#start_sshd # trop long a charger
+  	echo -e "\n ${BLUE}aliasglobaux, aliasperso & aliasconfig \n Termux/.bashrc_all_env\n${NC}"
+  	echo " Stop sshd => quit"
+  	alias quit='echo -e "\tservice sshd \e[1;31mStop\e[0m";pkill sshd;sleep 1; exit'
+	;; 
+    *)
+	alias hello='echo "Bienvenue, $(whoami) !"'
+	alias aliasperso="echo -e '\nUtilisateur : $(whoami)\nOS : $OS_PRETTY\n'; awk '/^ *# ─── Alias globaux /,/#fin des alias globaux$/' $PATH_BASHRC; echo -e '\n'"
+        ;;
+esac
