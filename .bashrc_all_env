@@ -77,14 +77,12 @@ alias ln='ln -i'
 alias mv='mv -i'
 alias rm='rm -i'
 
-
 #GIT
 alias gg='git'
 #
 #git config --global user.email "Vous@exemple.com"
 #git config --global user.name "riddie"
 #git config --global credential.helper store
-
 
 #fin des alias globaux
 
